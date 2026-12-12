@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R&amp;M Café</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd8e4,#2a1a24);--paper:light-dark(#fffdf7,#1f1d24);--ink:light-dark(#1d2a5c,#e9ecff);--soft:light-dark(#5b6694,#a9b0d8);--line:light-dark(#c9dcf5,#33405e);--margin:light-dark(#f08a9c,#a14d60);--acc:light-dark(#ff5d8f,#ff7aa3);--hi:light-dark(#fff07a,#6a5d16);--mint:light-dark(#bdf0dc,#1f4a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 "Patrick Hand","Comic Sans MS",cursive;overflow-x:clip;background-image:radial-gradient(light-dark(#fff3,#fff1) 2px,transparent 2.5px);background-size:26px 26px}
+h1,h2,h3{font-family:"Gochi Hand","Patrick Hand",cursive;font-weight:400;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:14px;border:2.5px solid var(--ink);background:var(--paper);padding:6px 16px;box-shadow:3px 3px 0 var(--ink)}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+:focus-visible{outline:3px dashed var(--acc);outline-offset:3px}
+svg.i{width:1em;height:1em;vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.paper{background:var(--paper);border-radius:6px 6px 18px 18px;position:relative;padding:34px 22px 34px 64px;box-shadow:0 2px 0 var(--line),6px 10px 0 light-dark(#0000001a,#0006);background-image:linear-gradient(90deg,transparent 46px,var(--margin) 46px,var(--margin) 48px,transparent 48px),repeating-linear-gradient(transparent 0 37px,var(--line) 37px 39px);background-color:var(--paper)}
+.paper::before{content:"";position:absolute;left:14px;top:24px;bottom:24px;width:16px;background:radial-gradient(circle at 8px 8px,var(--bg) 6px,transparent 7px) 0 0/16px 70px repeat-y}
+.tape{position:absolute;top:-14px;width:110px;height:30px;background:light-dark(#ffe58a99,#c9a93a66);transform:rotate(-4deg)}
+header.top{text-align:center;padding-bottom:6px}
+.logo{display:block;width:min(340px,80%);height:auto;margin:0 auto;color:var(--ink)}
+.cafe{font-size:clamp(36px,7vw,52px);margin-top:4px}
+.cafe span{background:linear-gradient(transparent 55%,var(--hi) 55% 90%,transparent 90%);padding:0 6px}
+.tag{color:var(--soft);margin:6px 0 0}
+.status{display:inline-block;margin-top:10px;padding:2px 14px;border:2px dashed var(--ink);border-radius:999px;transform:rotate(-2deg)}
+.status.open{background:var(--mint)}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin:14px 0 0;color:var(--soft);font-size:17px}
+.legend b{color:var(--acc);font-weight:400}
+</style>
+<main class="wrap" id="menuView">
+ <div class="paper">
+  <div class="tape" style="left:38%"></div>
+  <header class="top">
+   <svg class="logo" viewBox="0 0 340 130" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M40 118V34h34c22 0 22 34 0 34H48M62 68l26 50"/>
+     <path d="M178 118c-26-30-40-40-40-58 0-14 10-22 20-22s18 8 18 18c0 16-30 26-30 44 0 12 10 20 22 20 14 0 22-14 30-28"/>
+     <circle cx="160" cy="86" r="2.5" fill="currentColor"/>
+     <path d="M226 118V36l30 50 30-50v82"/>
+    </g>
+    <g fill="#ffc93c" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+     <path d="M70 26l4-16 8 10 8-12 6 12 8-8-2 14z" transform="translate(-6 -2)"/>
+     <path d="M146 26l4-14 7 9 7-11 6 11 7-7-2 12z"/>
+     <path d="M236 26l4-14 7 9 7-11 6 11 7-7-2 12z" transform="translate(12 0)"/>
+    </g>
+   </svg>
+   <h1 class="cafe"><span id="cafeName">R&amp;M Café</span></h1>
+   <p class="tag" id="cafeTag">Yummy drinks &amp; snacks, made with love</p>
+   <span class="status open" id="cafeStatus">We're open!</span>
+   <p class="legend"><span><b><svg class="i"><use href="#crown"/></svg></b> chef's recommended</span><span><b><svg class="i"><use href="#clock"/></svg></b> takes a little time</span></p>
+  </header>
+
+  <style>
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:26px 0 8px}
+  .tabs button{border-radius:999px;padding:4px 16px;box-shadow:2px 2px 0 var(--ink)}
+  .tabs button[aria-pressed=true]{background:var(--acc);color:#fff}
+  section.cat{margin-top:30px}
+  .cat h2{font-size:clamp(32px,5.5vw,44px);display:flex;align-items:center;gap:10px}
+  .cat h2::before{content:"→";color:var(--acc)}
+  ul.items{list-style:none;margin:10px 0 0;padding:0}
+  .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:6px 0;align-items:baseline}
+  .it .nm{font-size:23px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+  .it .nm::before{content:"•";color:var(--acc)}
+  .it .ic{color:var(--acc);font-size:20px}
+  .it .pr{font-family:"Gochi Hand",cursive;font-size:24px;white-space:nowrap;background:var(--hi);padding:0 10px;border-radius:10px;transform:rotate(-2deg)}
+  .it .ds{grid-column:1;color:var(--soft);font-size:17px;padding-left:18px}
+  .it.out .nm,.it.out .pr{text-decoration:line-through;opacity:.55}
+  .it.out .ds::after{content:" · sold out today";color:var(--acc)}
+  .empty{text-align:center;color:var(--soft);padding:30px 0}
+  .thanks{text-align:center;margin-top:36px}
+  .thanks h3{font-size:clamp(32px,6vw,46px);transform:rotate(-3deg)}
+  .thanks p{margin:4px 0 0;color:var(--soft)}
+  footer.ft{text-align:center;margin-top:22px;font-size:16px;color:var(--soft)}
+  footer.ft a{color:inherit}
+  </style>
+  <nav class="tabs" id="tabs" aria-label="Menu sections"></nav>
+  <div id="menu"><p class="empty" id="loading">Opening the menu…</p></div>
+  <div class="thanks"><h3>Thank you!</h3><p>Visit again ♡</p></div>
+ </div>
+ <footer class="ft"><a href="#admin">Café owners: admin page</a></footer>
+</main>
+
+<style>
+#adminView{display:none}
+body.admin #adminView{display:block}body.admin #menuView{display:none}
+.ahead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.ahead h1{font-size:clamp(34px,6vw,48px)}
+.card{background:var(--paper);border:2.5px solid var(--ink);border-radius:18px;padding:18px;box-shadow:5px 5px 0 var(--ink);margin-bottom:22px}
+.card h2{font-size:30px;margin-bottom:10px}
+label{display:block;font-size:17px;color:var(--soft);margin:10px 0 4px}
+input[type=text],input[type=number],select,textarea{width:100%;font-size:18px;min-height:44px;padding:8px 12px;border:2px solid var(--ink);border-radius:12px;background:light-dark(#fff,#15141a)}
+textarea{min-height:64px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:0 14px}
+.checks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px}
+.checks label{display:flex;align-items:center;gap:8px;margin:0;color:var(--ink);font-size:18px;min-height:44px;cursor:pointer}
+.checks input{width:22px;height:22px;accent-color:var(--acc)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.primary{background:var(--acc);color:#fff}
+.ghost{box-shadow:none;border-style:dashed}
+.alist h3{font-size:28px;margin:18px 0 6px;color:var(--acc)}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:2px dotted var(--line)}
+.arow .n{font-size:21px}
+.arow .m{font-size:16px;color:var(--soft)}
+.arow .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.arow .acts button{padding:2px 12px;font-size:17px;box-shadow:2px 2px 0 var(--ink)}
+.arow.out .n{opacity:.5;text-decoration:line-through}
+.msg{min-height:1.5em;color:var(--acc);margin-top:8px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--paper);padding:10px 20px;border-radius:999px;transition:transform .25s;z-index:9}
+.toast.on{transform:translateX(-50%) translateY(0)}
+dialog{border:2.5px solid var(--ink);border-radius:18px;background:var(--paper);color:var(--ink);box-shadow:5px 5px 0 var(--ink);max-width:360px}
+dialog::backdrop{background:#0005}
+</style>
+<main class="wrap" id="adminView">
+ <div class="ahead"><h1>Admin kitchen</h1><button type="button" id="viewMenu">← See the menu</button></div>
+
+ <div class="card" id="loginCard">
+  <h2>Who's cooking?</h2>
+  <form id="loginForm" autocomplete="off">
+   <label for="pw">Admin password</label>
+   <input type="password" id="pw" autocomplete="current-password" style="width:100%;font-size:18px;min-height:44px;padding:8px 12px;border:2px solid var(--ink);border-radius:12px;background:light-dark(#fff,#15141a)">
+   <div class="btns"><button class="primary" type="submit">Let me in</button></div>
+   <p class="msg" id="loginMsg" role="status"></p>
+  </form>
+ </div>
+ <div id="adminBody" hidden>
+
+ <div class="card">
+  <h2 id="formTitle">Add a new item</h2>
+  <form id="itemForm" autocomplete="off">
+   <div class="row">
+    <div><label for="fName">Name</label><input type="text" id="fName" required maxlength="60" placeholder="e.g. Chocolate milkshake"></div>
+    <div><label for="fPrice">Price (₹)</label><input type="number" id="fPrice" min="0" step="1" inputmode="decimal" placeholder="e.g. 20"></div>
+    <div><label for="fCat">Section</label><input type="text" id="fCat" list="catList" required maxlength="30" placeholder="Beverages"><datalist id="catList"></datalist></div>
+   </div>
+   <label for="fDesc">Little note (optional)</label>
+   <textarea id="fDesc" maxlength="140" placeholder="e.g. with extra sprinkles"></textarea>
+   <div class="checks">
+    <label><input type="checkbox" id="fChef"> Chef's recommended</label>
+    <label><input type="checkbox" id="fSlow"> Takes time</label>
+    <label><input type="checkbox" id="fAvail" checked> Available today</label>
+   </div>
+   <div class="btns"><button class="primary" type="submit" id="saveBtn">Add to menu</button><button class="ghost" type="button" id="cancelEdit" hidden>Cancel</button></div>
+   <p class="msg" id="formMsg" role="status"></p>
+  </form>
+ </div>
+
+ <div class="card alist">
+  <h2>Everything on the menu</h2>
+  <div id="adminList"><p class="empty">Loading…</p></div>
+ </div>
+
+ <div class="card">
+  <h2>Café details</h2>
+  <form id="infoForm" autocomplete="off">
+   <div class="row">
+    <div><label for="iName">Café name</label><input type="text" id="iName" maxlength="40"></div>
+    <div><label for="iTag">Tagline</label><input type="text" id="iTag" maxlength="80"></div>
+   </div>
+   <div class="checks"><label><input type="checkbox" id="iOpen" checked> We're open right now</label></div>
+   <div class="btns"><button class="primary" type="submit">Save details</button><button class="ghost" type="button" id="logout">Log out</button></div>
+  </form>
+ </div>
+ </div>
+</main>
+
+<dialog id="delDlg"><p id="delText" style="margin-top:0">Remove this item?</p><div class="btns"><button type="button" id="delNo">Keep it</button><button type="button" class="primary" id="delYes">Remove</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="crown" viewBox="0 0 24 24"><path d="M3 18h18M4 15l-1-9 5 4 4-6 4 6 5-4-1 9z" fill="currentColor" fill-opacity=".25"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+</svg>
+
+<script src="app.js"></script>
+</body>
+</html>
